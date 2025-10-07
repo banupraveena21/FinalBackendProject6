@@ -1,0 +1,52 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Invoice #{{ order.id }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    h2 { text-align: center; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #888; padding: 8px; text-align: left; }
+    th { background-color: #f0f0f0; }
+    .right { text-align: right; }
+  </style>
+</head>
+<body>
+  <h2>Invoice #{{ order.id }}</h2>
+  <p><strong>Date:</strong> {{ order.created }}</p>
+  <p><strong>Name:</strong> {{ order.billing_name }}</p>
+  <p><strong>Email:</strong> {{ order.billing_email }}</p>
+  <p><strong>Address:</strong> {{ order.billing_address }}, {{ order.billing_city }}, {{ order.billing_state }} - {{ order.billing_zip }}</p>
+
+  <table>
+    <thead>
+      <tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th></tr>
+    </thead>
+    <tbody>
+      {% for item in order.items.all %}
+      <tr>
+        <td>{{ item.product.name }}</td>
+        <td>₹{{ item.price }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₹{{ item.get_cost }}</td>
+      </tr>
+      {% endfor %}
+      <tr>
+        <td colspan="3" class="right"><strong>Subtotal</strong></td>
+        <td>₹{{ order.get_total_before_tax }}</td>
+      </tr>
+      <tr>
+        <td colspan="3" class="right"><strong>GST ({{ settings.GST_PERCENT|floatformat:2 }} )</strong></td>
+        <td>₹{{ order.get_tax_amount }}</td>
+      </tr>
+      <tr>
+        <td colspan="3" class="right"><strong>Total</strong></td>
+        <td>₹{{ order.get_total_after_tax }}</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

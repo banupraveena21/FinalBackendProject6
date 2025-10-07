@@ -1,0 +1,55 @@
+{% extends 'shop/base.html' %}
+
+{% load static %}
+
+{% block extra_head %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+{% endblock %}
+{% block content %}
+<h2>Complete Payment</h2>
+<p>Amount: ₹{{ order.get_total_after_tax }}</p>
+
+<button id="rzp-button" class="btn btn-primary">Pay with Razorpay</button>
+
+<script>
+  var options = {
+    "key": "{{ razorpay_merchant_key }}",
+    "amount": "{{ razorpay_amount }}",  // in paise
+    "currency": "{{ currency }}",
+    "name": "My Shop",
+    "order_id": "{{ razorpay_order_id }}",
+    "handler": function (response){
+      // submit to backend
+      var form = document.createElement('form');
+      form.method = 'POST';
+      form.action = "{{ callback_url }}";
+      var fields = {
+        'razorpay_payment_id': response.razorpay_payment_id,
+        'razorpay_order_id': response.razorpay_order_id,
+        'razorpay_signature': response.razorpay_signature
+      };
+      for (var key in fields) {
+        var input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = key;
+        input.value = fields[key];
+        form.appendChild(input);
+      }
+      document.body.appendChild(form);
+      form.submit();
+    },
+    "prefill": {
+      "name": "{{ order.billing_name }}",
+      "email": "{{ order.billing_email }}"
+    },
+    "theme": {
+      "color": "#528FF0"
+    }
+  };
+  var rzp = new Razorpay(options);
+  document.getElementById('rzp-button').onclick = function(e){
+    rzp.open();
+    e.preventDefault();
+  }
+</script>
+{% endblock %}

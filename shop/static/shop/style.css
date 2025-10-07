@@ -1,0 +1,39 @@
+
+body {
+  background: linear-gradient(to bottom, lightcoral, pink);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+h2, h3 {
+  color: #333;
+}
+
+.card {
+  border-radius: 10px;
+  transition: transform 0.2s;
+  border: 2px solid rgb(233, 30, 132);
+  background-color: antiquewhite;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.btn {
+  border-radius: 6px;
+}
+
+.alert-success {
+  background-color: #d1f7d1;
+  color: #0a4e0a;
+  font-size: 1.2rem;
+}
+
+input, textarea, select {
+  border-radius: 6px !important;
+}

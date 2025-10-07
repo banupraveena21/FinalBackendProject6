@@ -1,0 +1,13 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block content %}
+<div class="alert alert-success text-center">
+  <h3>🎉 Payment Successful!</h3>
+  <p>Your order has been placed successfully.</p>
+  {% if request.session.last_order_id %}
+  <a href="{% url 'shop:invoice_view' request.session.last_order_id %}" class="btn btn-outline-dark mt-2">Download Invoice</a>
+  {% endif %}
+  <br><br>
+  <a href="{% url 'shop:home' %}" class="btn btn-primary">Continue Shopping</a>
+</div>
+{% endblock %}

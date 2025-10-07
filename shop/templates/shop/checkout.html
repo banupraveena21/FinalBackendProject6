@@ -1,0 +1,45 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% load form_filters %}
+  
+{% block content %}
+<div class="container">
+  <h2 class="mb-4 text-center">Checkout</h2>
+  <form method="post" class="mx-auto" style="max-width: 700px;" novalidate>
+    {% csrf_token %}
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label for="{{ form.billing_name.id_for_label }}" class="form-label">Billing name</label>
+        {{ form.billing_name|add_class:"form-control" }}
+      </div>
+      <div class="col-md-6">
+        <label for="{{ form.billing_email.id_for_label }}" class="form-label">Billing email</label>
+        {{ form.billing_email|add_class:"form-control" }}
+      </div>
+      <div class="col-md-6">
+        <label for="{{ form.billing_phone.id_for_label }}" class="form-label">Billing phone</label>
+        {{ form.billing_phone|add_class:"form-control" }}
+      </div>
+      <div class="col-md-12">
+        <label for="{{ form.billing_address.id_for_label }}" class="form-label">Billing address</label>
+        {{ form.billing_address|add_class:"form-control" }}
+      </div>
+      <div class="col-md-4">
+        <label for="{{ form.billing_city.id_for_label }}" class="form-label">Billing city</label>
+        {{ form.billing_city|add_class:"form-control" }}
+      </div>
+      <div class="col-md-4">
+        <label for="{{ form.billing_state.id_for_label }}" class="form-label">Billing state</label>
+        {{ form.billing_state|add_class:"form-control" }}
+      </div>
+      <div class="col-md-4">
+        <label for="{{ form.billing_zip.id_for_label }}" class="form-label">Billing zip</label>
+        {{ form.billing_zip|add_class:"form-control" }}
+      </div>
+    </div>
+    <div class="text-center">
+      <button type="submit" class="btn btn-success mt-4">Place Order</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
